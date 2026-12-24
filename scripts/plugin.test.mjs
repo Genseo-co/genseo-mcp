@@ -6,10 +6,10 @@ import { resolve } from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = p => JSON.parse(readFileSync(resolve(root,p),'utf8'));
 test('manifest identity, version and actual repository are consistent', () => {
-  for (const path of ['.cursor-plugin/plugin.json','.claude-plugin/plugin.json','.codex-plugin/plugin.json']) {
+  for (const path of ['.cursor-plugin/plugin.json','.claude-plugin/plugin.json','.codex-plugin/plugin.json','.grok-plugin/plugin.json']) {
     const m = read(path);
     assert.equal(m.name,'genseo');
-    assert.equal(m.version,'0.2.0');
+    assert.equal(m.version,'1.2.9');
     assert.equal(m.repository,'https://github.com/Genseo-co/genseo-mcp');
     for (const value of [m.skills,m.mcpServers,m.logo].filter(Boolean)) {
       assert(!value.startsWith('/') && !value.split('/').includes('..'));
@@ -26,14 +26,15 @@ test('all installed client configs use OAuth without static credentials', () => 
     assert(!JSON.stringify(m).includes('GENSEO_API_KEY'));
   }
 });
-test('Cursor uses native remote HTTP config and the same endpoint as ChatGPT', () => {
-  const manifest = read('.cursor-plugin/plugin.json');
-  assert.equal(manifest.mcpServers, './mcp.json');
-  const cursor = read('mcp.json');
-  assert.deepEqual(cursor, { mcpServers: { genseo: { url: 'https://api.genseo.co/mcp' } } });
+test('every client config points at the same remote endpoint', () => {
+  assert.equal(read('.cursor-plugin/plugin.json').mcpServers, './.mcp.json');
+  assert.deepEqual(read('mcp.json').mcpServers, { genseo: { type: 'streamable-http', url: 'https://api.genseo.co/mcp' } });
   for (const path of ['.mcp.json', '.codex-mcp.json']) {
-    assert.deepEqual(read(path), { mcpServers: { genseo: { type: 'http', url: cursor.mcpServers.genseo.url } } });
+    assert.deepEqual(read(path), { mcpServers: { genseo: { type: 'http', url: 'https://api.genseo.co/mcp' } } });
   }
+  const server = read('server.json');
+  assert.equal(server.name, 'co.genseo/genseo');
+  assert.equal(server.remotes[0].url, 'https://api.genseo.co/mcp');
 });
 test('public package excludes internal review notes and unused API-key examples', () => {
   for (const path of ['CURSOR-REVIEW.md', 'examples/mcp-api-key.json', 'examples/codex-api-key.json']) {

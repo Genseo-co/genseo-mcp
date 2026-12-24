@@ -1,67 +1,47 @@
-# Genseo MCP
+# Genseo Agent Plugin
 
-Connect Cursor, Claude, ChatGPT, Codex and other compatible MCP clients to Genseo. Inspect stored AI visibility, tracked prompts, cited sources, competitors, SEO audits, issues and posts. Authorized tools also support content and publishing workflows.
+Connect an AI assistant to Genseo through the public Streamable HTTP MCP endpoint at `https://api.genseo.co/mcp`.
 
-## Remote server and authentication
+The server exposes project-scoped AI visibility KPIs, trends, tracked prompts, competitors, cited sources, and quota alongside SEO audit, keyword, content, publishing, and webhook workflows.
 
-Endpoint: `https://api.genseo.co/mcp` (Streamable HTTP).
+## What the tools can do
 
-Public plugin configurations use browser-based OAuth, with no static authorization header or API-key environment variable. Enable the Genseo connection in your client and complete the Genseo sign-in/consent flow. Approve only expected client names and permissions.
+Most tools only read data. The tools below change data, publish, delete, or send data outside Genseo:
 
-OAuth access follows your account's project membership, scopes, role and Agent Autonomy settings. Call `genseo_me` and `genseo_projects_list`, then explicitly select one accessible project before project operations. API keys, when used separately, are project-bound. Billing, team management, credentials and project deletion are not exposed.
+- **Publish:** `genseo_posts_publish` publishes a post to the website or CMS connected to the project. `genseo_autopilot_update` turns on Autopilot, which then generates and publishes posts on a schedule; `genseo_autopilot_bootstrap` creates that schedule.
+- **Delete:** `genseo_post_delete` soft-deletes a post, `genseo_keyword_delete` deletes a keyword, and `genseo_webhooks_delete` deletes a webhook. `genseo_reports_archive` archives an agency report.
+- **Send data out:** `genseo_webhooks_create` creates a webhook that sends Genseo event data to a URL you choose. `genseo_integration_mapping_save` saves which fields are sent to a publishing integration.
+- **Change data:** create or edit keywords, posts, tracked visibility prompts (create, archive, restore), brand data, project settings, issue and opportunity statuses, and agency reports.
+- **Use quota:** `genseo_posts_generate`, `genseo_keywords_generate`, `genseo_audit_start`, `genseo_audit_recheck`, `genseo_visibility_prompt_track` and `genseo_reports_start` start AI generation, site audits or AI visibility tracking runs that count against the plan's limits.
 
-## Cursor
+No tool can make payments, manage billing, change team access or roles, manage credentials, or delete a project.
 
-This repository uses the native Cursor Plugin format:
+Safeguards: every tool works only on the project the user selected and respects the user's role. For OAuth connections, write, generation, audit and publish tools only work after the project owner turns on Agent Autonomy in the Genseo dashboard; Agent Autonomy cannot be turned on from the connector. The assistant is instructed to ask before publishing. Agency report tools are limited to Genseo admin accounts. Reading data never starts tracking, generation, audits or publishing.
 
-- `.cursor-plugin/plugin.json`: Cursor manifest and logo reference
-- `mcp.json`: remote MCP connection, automatically discovered or referenced by the manifest
-- `skills/`: workflow and setup instructions
-- `assets/genseo-mark.png`: square logo with background
+## Public installation
 
-Install the plugin through Cursor's supported plugin installation flow, enable its MCP connection and authenticate through OAuth. Before marketplace submission, verify the real Cursor OAuth flow and the read-only scenarios below; package validation alone is not a client test.
+The public connection uses OAuth 2.1 Authorization Code with PKCE and refresh tokens. Install or add Genseo from the platform's plugin/connector UI, sign in to Genseo, review the requested scopes, and approve the connection. No API key should be entered for a public installation.
 
-Cursor submission documentation: https://cursor.com/docs/reference/plugins
+After connecting:
 
-## Other clients
+1. Call `genseo_me` and `genseo_projects_list`.
+2. Ask the user to choose exactly one accessible `project_id`.
+3. Include that `project_id` in every project operation.
+4. Respect membership, selected-project, expiration, viewer, and Agent Autonomy restrictions.
 
-- `.claude-plugin/plugin.json` and `.mcp.json`: Claude plugin configuration
-- `.codex-plugin/plugin.json` and `.codex-mcp.json`: existing Codex compatibility configuration
+OAuth-connected agents cannot manage billing, team access, credentials, or delete projects.
 
-For Claude Code local loading:
+## Developer and CI fallback
 
-```bash
-claude --plugin-dir .
-```
+For non-interactive development or CI only, create a project-bound Genseo API key with the minimum required scopes and configure the MCP client to send `Authorization: Bearer $GENSEO_API_KEY`. Never commit the key or add it to a public manifest.
 
-Inspect the Genseo connection in the client's MCP settings. Do not assume successful connection in one client proves another client's behavior.
+## Package layout
 
-## No-cost read-only verification
+- `plugin.json` and `mcp.json`: portable Agent Plugins 1.0 package.
+- `.codex-plugin/plugin.json`: Codex compatibility manifest using the OAuth-first `.mcp.json` connection.
+- `.claude-plugin/plugin.json`: Claude compatibility manifest.
+- `.cursor-plugin/plugin.json`: Cursor compatibility manifest.
+- `.mcp.json`: Claude, Cursor, and Grok-compatible remote MCP declaration.
+- `skills/`: safe project-selection and setup workflows.
 
-Use existing stored data. Run each scenario in a fresh chat, list projects first and ask the user to select the intended project. Distinguish duplicate project names by ID.
-
-1. List my accessible Genseo projects and ask which one to use. Do not change anything.
-2. Show stored AI visibility for the last 30 days, competitors and cited sources. Do not start tracking or a recheck.
-3. List existing active visibility prompts. Do not create, edit, archive or track anything.
-4. Show existing audits and open SEO issues, prioritized by severity where available. Do not start an audit, crawl or recheck.
-5. List existing posts with titles and statuses. Do not create, generate, edit, schedule or publish anything.
-
-Responses must match the selected project's stored data. Clearly distinguish empty results from errors and label partial lists. These checks do not authorize paid provider jobs. Other tools can trigger billable actions or external writes; keep them outside this smoke test.
-
-## Local package validation
-
-```bash
-node --test scripts/plugin.test.mjs
-```
-
-These tests validate manifests, file paths, OAuth defaults and absence of bundled credentials. Real Cursor authentication and tool execution are a separate release gate.
-
-## Support
-
-- Website: https://www.genseo.co
-- Documentation: https://docs.genseo.co/developers/overview
-- Support: support@genseo.co
-- Privacy: https://www.genseo.co/legal/privacy-policy
-- Terms: https://www.genseo.co/legal/terms
-
-This repository contains the client plugin only, not Genseo's application/backend source or customer project data.
+Support: support@genseo.co · [Privacy](https://www.genseo.co/legal/privacy-policy) · [Terms](https://www.genseo.co/legal/terms)

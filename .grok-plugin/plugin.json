@@ -1,0 +1,20 @@
+{
+  "name": "genseo",
+  "version": "1.2.9",
+  "description": "See if AI assistants recommend your brand, which sources they cite, and what to fix and write next, with your Genseo AI visibility and SEO data.",
+  "author": {
+    "name": "trinker media gmbh",
+    "email": "support@genseo.co",
+    "url": "https://www.genseo.co"
+  },
+  "homepage": "https://www.genseo.co",
+  "repository": "https://github.com/Genseo-co/genseo-mcp",
+  "license": "LicenseRef-Genseo-Proprietary",
+  "keywords": [
+    "genseo",
+    "ai-visibility",
+    "seo",
+    "mcp"
+  ],
+  "logo": "assets/genseo-mark.svg"
+}

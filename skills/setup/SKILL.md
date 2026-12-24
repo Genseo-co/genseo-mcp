@@ -1,18 +1,15 @@
 ---
 name: genseo-setup
-description: Configure or troubleshoot the Genseo remote MCP connection for Cursor, Claude, ChatGPT, Codex or other compatible clients when tools are disconnected or authentication is missing.
+description: Configure or troubleshoot the Genseo remote MCP connection for ChatGPT, Codex, Claude, Cursor, or Grok. Use when Genseo tools are disconnected, authentication is missing, or the user asks how to connect Genseo.
 ---
 
 # Set up Genseo
 
-1. Connect the remote MCP server at `https://api.genseo.co/mcp`.
-2. Use the client's browser-based OAuth flow. Approve only the expected client and permissions.
-3. Return to the client and inspect the Genseo connection in its MCP settings.
-4. Call `genseo_me` and `genseo_projects_list`, then explicitly select an accessible project before project operations.
+1. Connect the remote server at `https://api.genseo.co/mcp` and complete the browser-based Genseo OAuth flow.
+2. Review the requested scopes and approve the connector only if the client name and callback are expected.
+3. Reload the plugin and open `/mcp` to verify the `genseo` server connection.
+4. Call `genseo_me` and `genseo_projects_list`, then select one project before using another Genseo tool.
 
-Default plugin files contain no API key or static Authorization header. Never paste credentials into chat, public files or URLs.
+For non-interactive developer or CI use only, a project-bound `GENSEO_API_KEY` can be sent as a Bearer token. Never paste the key into chat, source files, public manifests, or version control. Public installations use OAuth 2.1.
 
-For authentication errors, reconnect through the client. Report discovery or authorization errors rather than inventing success or changing SQL/JWT settings. Use only free reads for diagnosis.
-
-Documentation: https://docs.genseo.co/developers/overview
-Support: support@genseo.co
+For setup details, use [the Genseo developer documentation](https://docs.genseo.co/developers/overview). Contact `support@genseo.co` if authentication fails after creating a new key.

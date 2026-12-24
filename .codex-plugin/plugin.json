@@ -1,31 +1,46 @@
 {
   "name": "genseo",
-  "version": "0.2.0",
-  "description": "Connect Genseo to inspect AI visibility, tracked prompts, cited sources, competitors, SEO audits, issues and content.",
+  "version": "1.2.9",
+  "description": "Track AI visibility and SEO in Genseo. Tools can also edit, publish and delete posts, delete keywords and webhooks, and send data to webhooks.",
   "author": {
-    "name": "Genseo",
-    "url": "https://genseo.co"
+    "name": "trinker media gmbh",
+    "email": "support@genseo.co",
+    "url": "https://www.genseo.co"
   },
   "homepage": "https://docs.genseo.co/developers/overview",
+  "repository": "https://github.com/Genseo-co/genseo-mcp",
+  "license": "LicenseRef-Genseo-Proprietary",
+  "keywords": [
+    "seo",
+    "ai-visibility",
+    "content-marketing",
+    "keyword-research",
+    "publishing",
+    "mcp"
+  ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Genseo",
-    "shortDescription": "Track AI visibility and SEO",
-    "longDescription": "Connect your Genseo account, select an accessible project, inspect stored AI visibility, prompts, sources, audits, issues and posts, and perform authorized content workflows.",
-    "developerName": "Genseo",
+    "shortDescription": "See if AI recommends you",
+    "longDescription": "Find out whether ChatGPT and other AI assistants recommend your brand, why competitors show up instead, and what to publish next. Genseo brings the AI visibility and SEO data from your Genseo projects into the conversation.\n\n## Find out where AI recommends you\n- See your AI visibility trend, brand mentions, citations and sentiment.\n- See which tracked questions mention your brand and which mention only competitors.\n- Find the sources AI assistants cite, so you know where you need to appear.\n\n## Decide what to fix and write next\n- Prioritize open SEO issues from your site audits by severity.\n- Turn content gaps into SEO drafts in your Genseo project.\n- Publish approved posts to your connected website or CMS, when your permissions allow it.\n\n## Built for marketers, founders and agencies\nAsk in plain language instead of building reports from several screens. Pick a project, compare results and plan the next step in one chat.\n\n## Try asking\n\"Why does ChatGPT recommend my competitors and not us?\"\n\"Which sources do AI assistants cite for our topics?\"\n\"Show our open SEO issues and help me prioritize them.\"\n\"Write an SEO draft for our biggest content gap, but do not publish it.\"\n\n## What the tools can change\nMost tools only read data. With Agent Autonomy turned on by a project owner, tools can also edit, publish and delete posts, delete keywords and webhooks, start generation, audits and tracking runs that use plan quota, and send event data to webhook URLs you choose. Reading data never starts tracking, generation, audits or publishing. No tool can make payments, manage billing or team access, or delete a project.\n\nRequires a Genseo account with access to a project. Results depend on your stored data, tracking setup and connected integrations. Genseo does not guarantee rankings, AI recommendations or citations.",
+    "developerName": "trinker media gmbh",
     "category": "Data & Analytics",
     "capabilities": [
       "Interactive",
       "Read",
       "Write"
     ],
-    "websiteURL": "https://genseo.co",
+    "websiteURL": "https://www.genseo.co",
+    "privacyPolicyURL": "https://www.genseo.co/legal/privacy-policy",
+    "termsOfServiceURL": "https://www.genseo.co/legal/terms",
     "defaultPrompt": [
-      "List my Genseo projects and ask which one to use.",
-      "Show stored AI visibility for my selected project.",
-      "List existing posts without making changes."
-    ]
+      "Why does ChatGPT recommend my competitors and not us?",
+      "Which sources do AI assistants cite for my brand's topics?",
+      "Show my open SEO issues and help me prioritize them."
+    ],
+    "brandColor": "#45403D",
+    "composerIcon": "./assets/genseo-mark.svg",
+    "logo": "./assets/genseo-mark.svg"
   },
-  "mcpServers": "./.codex-mcp.json",
-  "repository": "https://github.com/Genseo-co/genseo-mcp"
+  "mcpServers": "./.mcp.json"
 }

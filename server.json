@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "co.genseo/genseo",
+  "title": "Genseo",
+  "description": "See if ChatGPT and other AI assistants recommend your brand, plus SEO audits, keywords and drafts.",
+  "websiteUrl": "https://www.genseo.co",
+  "repository": {
+    "url": "https://github.com/Genseo-co/genseo-mcp",
+    "source": "github"
+  },
+  "version": "1.2.9",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.genseo.co/mcp"
+    }
+  ]
+}

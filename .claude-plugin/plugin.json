@@ -2,17 +2,19 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "genseo",
   "displayName": "Genseo",
-  "version": "0.2.0",
-  "description": "Connect Genseo to inspect AI visibility, tracked prompts, cited sources, competitors, SEO audits, issues and content.",
+  "version": "1.2.9",
+  "description": "Track AI visibility and SEO in Genseo. Tools can also edit, publish and delete posts, delete keywords and webhooks, and send data to webhooks.",
   "author": {
-    "name": "Genseo",
+    "name": "trinker media gmbh",
     "email": "support@genseo.co",
     "url": "https://genseo.co"
   },
   "homepage": "https://docs.genseo.co/developers/overview",
   "repository": "https://github.com/Genseo-co/genseo-mcp",
+  "license": "LicenseRef-Genseo-Proprietary",
   "keywords": [
     "seo",
+    "ai-visibility",
     "content-marketing",
     "keyword-research",
     "publishing",
@@ -20,5 +22,5 @@
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
-  "defaultEnabled": true
+  "defaultEnabled": false
 }
